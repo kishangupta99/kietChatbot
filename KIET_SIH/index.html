@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIET Group of Institutions</title>
+    <link rel="icon" type="image/png" href="images/download.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Your Original Styles */
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #f44336;
+            --light-color: #ebf8ff;
+            --dark-color: #2d3748;
+            --text-color: #4a5568;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { color: var(--text-color); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { color: var(--primary-color); font-weight: 700; margin-bottom: 15px; }
+        p { margin-bottom: 15px; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--accent-color); color: var(--white); text-decoration: none; border-radius: 30px; font-weight: 500; transition: var(--transition); border: none; cursor: pointer; }
+        .btn:hover { background: var(--secondary-color); transform: translateY(-3px); box-shadow: var(--shadow); }
+        .header { min-height: 100vh; width: 100%; background-image: linear-gradient(rgba(26, 54, 93, 0.7), rgba(26, 54, 93, 0.7)), url('images/kiet-journal.jpg'); background-position: center; background-size: cover; position: relative; }
+        nav { display: flex; padding: 20px 40px; justify-content: space-between; align-items: center; background: rgba(26, 54, 93, 0.9); position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow); }
+        nav img { height: 60px; }
+        .nav-links { flex: 1; text-align: right; }
+        .nav-links ul li { list-style: none; display: inline-block; padding: 8px 12px; position: relative; }
+        .nav-links ul li a { color: var(--white); text-decoration: none; font-size: 16px; font-weight: 500; transition: var(--transition); }
+        .nav-links ul li a:hover { color: var(--accent-color); }
+        .nav-links ul li::after { content: ''; width: 0%; height: 2px; background: var(--accent-color); display: block; margin: auto; transition: var(--transition); }
+        .nav-links ul li:hover::after { width: 100%; }
+        .fa-times, .fa-bars { color: var(--white); font-size: 24px; cursor: pointer; display: none; }
+        .text-box { width: 90%; color: var(--white); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+        .text-box h1 { font-size: 48px; color: var(--white); margin-bottom: 20px; }
+        .text-box p { margin: 20px 0 40px; font-size: 18px; color: var(--light-color); }
+        .course, .campus, .footer { padding: 80px 0; text-align: center; }
+        @media (max-width: 768px) {
+            .text-box h1 { font-size: 36px; }
+            .nav-links { position: fixed; background: var(--accent-color); height: 100vh; width: 200px; top: 0; right: -200px; text-align: left; z-index: 2; transition: var(--transition); }
+            .nav-links.active { right: 0; }
+            .nav-links ul li { display: block; margin-bottom: 20px; }
+            .fa-times, .fa-bars { display: block; font-size: 28px; }
+        }
+
+        /* --- CHATBOT ENHANCED STYLES --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .chatbot-launcher { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--primary-color); color: var(--white); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); z-index: 999; transition: transform 0.2s ease, background-color 0.2s ease; }
+        .chatbot-launcher:hover { transform: scale(1.1); background: var(--accent-color); }
+        .chatbot-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); display: none; justify-content: center; align-items: center; z-index: 2000; opacity: 0; transition: opacity 0.3s ease; }
+        .chatbot-overlay.active { display: flex; opacity: 1; }
+        .chatbot-container { width: 90%; max-width: 950px; height: 85vh; max-height: 700px; display: flex; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; background: var(--white); transform: scale(0.9); transition: transform 0.3s ease; }
+        .chatbot-overlay.active .chatbot-container { transform: scale(1); }
+        .history-panel { flex: 0 0 250px; background: #f0f2f5; border-right: 1px solid #e0e0e0; display: flex; flex-direction: column; }
+        .history-header { padding: 15px; border-bottom: 1px solid #e0e0e0; display: flex; flex-direction: column; gap: 10px; }
+        .new-chat-btn, .clear-history-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); }
+        .new-chat-btn { background: var(--primary-color); color: var(--white); }
+        .new-chat-btn:hover { background-color: var(--secondary-color); }
+        .clear-history-btn { background: #e4e6eb; color: var(--dark-color); }
+        .clear-history-btn:hover { background: #d8dbdf; }
+        .history-list { flex-grow: 1; overflow-y: auto; list-style: none; padding: 10px; }
+        .history-list li { padding: 12px 15px; margin-bottom: 5px; border-radius: 8px; cursor: pointer; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color 0.2s; }
+        .history-list li:hover { background-color: #e4e6eb; }
+        .history-list li.active { background-color: var(--secondary-color); color: var(--white); }
+        .chat-panel { flex-grow: 1; display: flex; flex-direction: column; background: var(--white); }
+        .chat-header { padding: 20px; background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%); color: var(--white); display: flex; align-items: center; gap: 15px; position: relative; z-index: 10; }
+        .chat-header h1 { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 0; }
+        .close-chatbot { position: absolute; top: 50%; right: 20px; transform: translateY(-50%); color: var(--white); font-size: 24px; cursor: pointer; transition: transform 0.2s ease; }
+        .close-chatbot:hover { transform: translateY(-50%) scale(1.2); }
+        .chat-area { flex-grow: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; background-color: #f0f2f5; }
+        .message { display: flex; flex-direction: column; max-width: 75%; margin-bottom: 10px; animation: fadeIn 0.4s ease-out; }
+        .message .bubble { padding: 12px 18px; border-radius: 18px; line-height: 1.5; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .message .timestamp { font-size: 11px; color: #888; margin-top: 5px; }
+        .message.user { align-self: flex-end; align-items: flex-end; }
+        .message.user .bubble { background-color: var(--primary-color); color: var(--white); border-bottom-right-radius: 4px; }
+        .message.bot { align-self: flex-start; align-items: flex-start; }
+        .message.bot .bubble { background-color: var(--white); color: var(--dark-color); border-bottom-left-radius: 4px; }
+        .input-area-container { padding: 15px 20px; border-top: 1px solid #e0e0e0; background: var(--white); }
+        .popular-questions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+        .popular-questions button { background-color: #e4e6eb; color: #3a3b3c; border: none; padding: 8px 15px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: background-color 0.2s ease; }
+        .popular-questions button:hover { background-color: #d8dbdf; }
+        .input-area { display: flex; align-items: center; gap: 10px; background: #f0f2f5; border-radius: 25px; padding: 5px 10px; }
+        .input-area input { flex-grow: 1; border: none; outline: none; padding: 12px 15px; font-size: 15px; background: transparent; }
+        .input-area .icon-btn { background: none; border: none; font-size: 20px; color: #555; cursor: pointer; padding: 8px; transition: color 0.2s; }
+        .input-area .icon-btn:hover { color: var(--primary-color); }
+        .input-area #send-btn { background: var(--primary-color); color: var(--white); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s; }
+        .input-area #send-btn:hover { background-color: var(--accent-color); }
+        .typing-indicator { align-self: flex-start; margin-left: 10px; margin-bottom: 10px; }
+        .typing-indicator span { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: #999; margin: 0 2px; animation: typing-bounce 1s infinite; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+        @media (max-width: 768px) {
+            .chatbot-container { width: 100%; height: 100%; max-width: 100%; max-height: 100%; border-radius: 0; flex-direction: column; }
+            .chatbot-launcher { bottom: 20px; right: 20px; width: 55px; height: 55px; }
+            .history-panel { display: none; flex: 0 0 auto; width: 100%; position: absolute; top: 68px; left: 0; height: calc(100% - 68px); z-index: 20; background: #f0f2f5; }
+            .history-panel.active { display: flex; }
+            .chat-header { padding-left: 50px; }
+            #history-toggle-btn { display: block; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--white); cursor: pointer; }
+        }
+        @media (min-width: 769px) { #history-toggle-btn { display: none; } }
+    </style>
+</head>
+
+<body>
+    <section class="header">
+        <nav>
+            <a href="index.html"><img src="images/logo.png" alt="KIET"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="course.html">COURSES</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <div class="text-box"><h1>KIET GROUP OF INSTITUTIONS</h1><p>Educating And Nurturing Students For Global Citizenship</p><a href="/about.html" class="btn">Visit us to know more</a></div>
+    </section>
+    <section class="course"><div class="container"><h1>Courses We Offer</h1></div></section>
+    <section class="campus"><div class="container"><h1>Our Campus</h1></div></section>
+    <section class="footer"><div class="container"><h4>About Us</h4></div></section>
+    
+    <div class="chatbot-launcher" id="chatbot-launcher"><i class="fa-solid fa-comment-dots"></i></div>
+
+    <div class="chatbot-overlay" id="chatbot-overlay">
+        <div class="chatbot-container">
+            <aside class="history-panel" id="history-panel">
+                <div class="history-header">
+                    <button class="new-chat-btn" id="new-chat-btn"><i class="fa-solid fa-plus"></i> New Chat</button>
+                    <button class="clear-history-btn" id="clear-history-btn"><i class="fa-solid fa-trash"></i> Clear History</button>
+                </div>
+                <ul class="history-list" id="history-list"></ul>
+            </aside>
+            <main class="chat-panel">
+                <header class="chat-header">
+                    <i class="fa-solid fa-bars" id="history-toggle-btn"></i>
+                    <i class="fa-solid fa-robot"></i>
+                    <h1>College Assistant</h1>
+                    <i class="fa-solid fa-times close-chatbot" id="close-chatbot"></i>
+                </header>
+                <div class="chat-area" id="chat-area"></div>
+                <div class="input-area-container">
+                    <div class="popular-questions">
+                        <button class="pq-btn">Check Grades</button>
+                        <button class="pq-btn">Course Registration</button>
+                        <button class="pq-btn">Campus Events</button>
+                    </div>
+                    <div class="input-area">
+                         <button class="icon-btn" id="pdf-btn" title="Upload PDF"><i class="fa-solid fa-file-pdf"></i></button>
+                         <button class="icon-btn" id="circular-btn" title="View Circulars"><i class="fa-solid fa-bullhorn"></i></button>
+                        <input type="text" id="user-input" placeholder="Type your question here...">
+                        <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() { navLinks.classList.add("active"); }
+        function hideMenu() { navLinks.classList.remove("active"); }
+    </script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const getEl = (id) => document.getElementById(id);
+            const chatArea = getEl('chat-area'), userInput = getEl('user-input'), sendBtn = getEl('send-btn');
+            const chatbotLauncher = getEl('chatbot-launcher'), chatbotOverlay = getEl('chatbot-overlay'), closeChatbotBtn = getEl('close-chatbot');
+            const historyPanel = getEl('history-panel'), historyList = getEl('history-list'), newChatBtn = getEl('new-chat-btn');
+            const historyToggleBtn = getEl('history-toggle-btn'), clearHistoryBtn = getEl('clear-history-btn');
+            const pdfBtn = getEl('pdf-btn'), circularBtn = getEl('circular-btn');
+
+            let chatHistory = [], currentChatIndex = -1;
+
+            const BOT_RESPONSES = [
+                { keywords: ["hello", "hi", "hey", "greeting"], response: "Hello! How can I assist you with your college-related queries today?" },
+                { keywords: ["tuition", "fee", "fees", "cost"], response: "Tuition fees for the current semester range from ₹1,20,000 to ₹1,50,000 depending on your course. For a precise amount, please check your student portal." },
+                { keywords: ["grade", "grades", "marks", "result"], response: "You can check your grades by logging into the official student ERP portal under the 'Academics' section." },
+                { keywords: ["event", "events", "fest"], response: "The annual Tech Fest 'Epoque' is happening next month! There is also a placement drive scheduled for next week. Check the campus news feed for more details!" },
+                { keywords: ["library", "books"], response: "The library is open from 9 AM to 8 PM on weekdays and 10 AM to 4 PM on weekends." },
+                { keywords: ["registration", "course", "register"], response: "Course registration for the next semester begins on October 15th. You can register through the student ERP portal." },
+                { keywords: ["circulars", "notice", "announcement"], response: "Here are the latest circulars:\n1. [Notice] Mid-Term Examination Schedule - Oct 2025\n2. [Event] Annual Sports Day 'Spardha' Registration Open\n3. [Info] Library Holiday Closure Notice" },
+                { keywords: ["pdf", "video"], response: "This feature is currently under development. PDF and video analysis requires a powerful backend, which is coming soon!" },
+                  { keywords: ["sih in our college", "hackathon here"], response: "Yes, KIET Group of Institutions is a proud nodal center for the Smart India Hackathon! We are thrilled to host so many bright minds on our campus." },
+                { keywords: ["selection", "selected", "how many teams", "branch teams"], response: "The competition is intense! From within our college, about 10 to 12 of the best teams are selected from each branch to participate in the internal hackathon before the main SIH event." },
+                { keywords: ["hackathon", "sih", "event"], response: "Welcome to the Smart India Hackathon (SIH)! I can help you with event details. What would you like to know?" },
+                { keywords: ["where", "location", "room", "block"], response: "The hackathon is being held in G-Block, Room Number 004. It's on the ground floor, just past the main entrance." },
+                { keywords: ["participants", "how many"], response: "There are over 20 talented teams participating in this hackathon, working on innovative solutions. The energy is amazing!" },
+                { keywords: ["schedule", "timing", "plan"], response: "The hackathon is a 36-hour non-stop event. Judging rounds will commence tomorrow afternoon. Make sure to check the main notice board for the detailed minute-by-minute schedule." },
+                { keywords: ["mentors", "judges", "help"], response: "We have a panel of experienced mentors from industry and academia. You can find them in the designated 'Mentor Zone' near the back of the room. Don't hesitate to ask them for guidance!" },
+                
+                // General College Knowledge
+                { keywords: ["hello", "hi", "hey"], response: "Hello! I'm the Hackathon Assistant. Ask me about the event, or test my general knowledge." },
+                { keywords: ["grade", "marks", "result"], response: "You can check your grades by logging into the official student ERP portal under the 'Academics' section." },
+                { keywords: ["library", "books"], response: "The library is open from 9 AM to 8 PM on weekdays. For the hackathon, a special 24/7 digital resource access point has been set up." },
+                
+                // General Knowledge Module
+                { keywords: ["capital of france", "france capital"], response: "The capital of France is Paris." },
+                { keywords: ["largest planet", "biggest planet"], response: "The largest planet in our Solar System is Jupiter." },
+                { keywords: ["h2o", "formula for water"], response: "The chemical formula for water is H₂O." },
+                { keywords: ["shakespeare", "romeo and juliet"], response: "William Shakespeare, an English playwright and poet, wrote 'Romeo and Juliet'." },
+                
+            ];
+
+            const showHideOverlay = (show) => chatbotOverlay.classList.toggle('active', show);
+            chatbotLauncher.addEventListener('click', () => showHideOverlay(true));
+            closeChatbotBtn.addEventListener('click', () => showHideOverlay(false));
+            chatbotOverlay.addEventListener('click', (e) => e.target === chatbotOverlay && showHideOverlay(false));
+
+            const saveHistory = () => localStorage.setItem('kietChatHistory', JSON.stringify(chatHistory));
+            const renderHistoryList = () => {
+                historyList.innerHTML = '';
+                chatHistory.forEach((chat, index) => {
+                    if (chat.messages.length > 0) {
+                        const li = document.createElement('li');
+                        li.textContent = chat.messages[0].text;
+                        li.dataset.index = index;
+                        if (index === currentChatIndex) li.classList.add('active');
+                        historyList.appendChild(li);
+                    }
+                });
+            };
+
+            const loadChat = (index) => {
+                if (index < 0 || index >= chatHistory.length) return;
+                currentChatIndex = index;
+                chatArea.innerHTML = '';
+                chatHistory[index].messages.forEach(msg => appendMessage(msg.sender, msg.text, msg.timestamp, false));
+                renderHistoryList();
+            };
+
+            const startNewChat = () => {
+                currentChatIndex = -1; // Indicate that the next message starts a new chat
+                chatArea.innerHTML = '';
+                appendMessage('bot', BOT_RESPONSES.find(r => r.keywords.includes("greeting")).response, new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), false);
+                renderHistoryList();
+            };
+
+            historyList.addEventListener('click', (e) => {
+                if (e.target.tagName === 'LI') {
+                    loadChat(parseInt(e.target.dataset.index));
+                    if(window.innerWidth <= 768) historyPanel.classList.remove('active');
+                }
+            });
+
+            newChatBtn.addEventListener('click', () => {
+                startNewChat();
+                if(window.innerWidth <= 768) historyPanel.classList.remove('active');
+            });
+
+            clearHistoryBtn.addEventListener('click', () => {
+                if(confirm("Are you sure you want to delete all chat history? This cannot be undone.")) {
+                    chatHistory = [];
+                    saveHistory();
+                    startNewChat();
+                }
+            });
+
+            historyToggleBtn.addEventListener('click', () => historyPanel.classList.toggle('active'));
+
+            const showTypingIndicator = (show) => {
+                let indicator = chatArea.querySelector('.typing-indicator');
+                if (show) {
+                    if (!indicator) {
+                        indicator = document.createElement('div');
+                        indicator.className = 'typing-indicator';
+                        indicator.innerHTML = '<span></span><span></span><span></span>';
+                        chatArea.appendChild(indicator);
+                        chatArea.scrollTop = chatArea.scrollHeight;
+                    }
+                } else if (indicator) {
+                    indicator.remove();
+                }
+            };
+            
+            const appendMessage = (sender, text, timestamp, shouldAnimate = true) => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}`;
+                messageDiv.innerHTML = `
+                    <div class="bubble">${text.replace(/\n/g, '<br>')}</div>
+                    <div class="timestamp">${timestamp}</div>
+                `;
+                if (!shouldAnimate) messageDiv.style.animation = 'none';
+                chatArea.appendChild(messageDiv);
+                chatArea.scrollTop = chatArea.scrollHeight;
+            };
+
+            const generateBotResponse = (userText) => {
+                showTypingIndicator(true);
+                setTimeout(() => {
+                    const text = userText.toLowerCase();
+                    let response = "I'm not sure how to answer that. Could you try rephrasing?";
+                    
+                    for (const item of BOT_RESPONSES) {
+                        if (item.keywords.some(keyword => text.includes(keyword))) {
+                            response = item.response;
+                            break;
+                        }
+                    }
+                    
+                    showTypingIndicator(false);
+                    const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    chatHistory[currentChatIndex].messages.push({ sender: 'bot', text: response, timestamp });
+                    saveHistory();
+                    appendMessage('bot', response, timestamp);
+                }, 1200);
+            };
+            
+            const sendMessage = () => {
+                const userText = userInput.value.trim();
+                if (userText === '') return;
+                
+                if (currentChatIndex === -1) {
+                    currentChatIndex = chatHistory.length;
+                    chatHistory.push({ messages: [] });
+                }
+
+                const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                chatHistory[currentChatIndex].messages.push({ sender: 'user', text: userText, timestamp });
+                saveHistory();
+                appendMessage('user', userText, timestamp);
+                
+                if(chatHistory[currentChatIndex].messages.length === 1) renderHistoryList();
+                
+                userInput.value = '';
+                generateBotResponse(userText);
+            };
+
+            sendBtn.addEventListener('click', sendMessage);
+            userInput.addEventListener('keydown', (e) => e.key === 'Enter' && sendMessage());
+
+            document.querySelectorAll('.pq-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    userInput.value = button.textContent;
+                    sendMessage();
+                });
+            });
+
+            pdfBtn.addEventListener('click', () => {
+                userInput.value = "Can I upload a PDF?";
+                sendMessage();
+            });
+
+            circularBtn.addEventListener('click', () => {
+                userInput.value = "Show recent circulars";
+                sendMessage();
+            });
+
+            const loadedHistory = localStorage.getItem('kietChatHistory');
+            if (loadedHistory) {
+                chatHistory = JSON.parse(loadedHistory);
+                if (chatHistory.length > 0) {
+                    loadChat(chatHistory.length - 1); // Load the most recent chat
+                } else {
+                   startNewChat();
+                }
+            } else {
+                startNewChat();
+            }
+        });
+    </script>
+</body>
+</html>

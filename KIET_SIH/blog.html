@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog - KIET Group of Institutions</title>
+     <link rel="icon" type="image/png" href="images/download.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #f44336;
+            --light-color: #ebf8ff;
+            --dark-color: #2d3748;
+            --text-color: #4a5568;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header Section */
+        .sub-header {
+            min-height: 50vh;
+            width: 100%;
+            background-image: linear-gradient(rgba(26, 54, 93, 0.7), rgba(26, 54, 93, 0.7)), url('images/background.jpg');
+            background-position: center;
+            background-size: cover;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        nav {
+            display: flex;
+            padding: 20px 40px;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 54, 93, 0.9);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav img {
+            height: 60px;
+        }
+
+        .nav-links {
+            flex: 1;
+            text-align: right;
+        }
+
+        .nav-links ul li {
+            list-style: none;
+            display: inline-block;
+            padding: 8px 12px;
+            position: relative;
+        }
+
+        .nav-links ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links ul li::after {
+            content: '';
+            width: 0%;
+            height: 2px;
+            background: var(--accent-color);
+            display: block;
+            margin: auto;
+            transition: var(--transition);
+        }
+
+        .nav-links ul li:hover::after {
+            width: 100%;
+        }
+
+        .fa-times, .fa-bars {
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .sub-header h1 {
+            color: var(--white);
+            font-size: 48px;
+            margin-top: 80px;
+        }
+
+        /* Blog Content Section */
+        .blog-content {
+            padding: 80px 0;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .blog-left {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .blog-right {
+            flex: 1;
+            min-width: 250px;
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            align-self: flex-start;
+            position: sticky;
+            top: 100px;
+        }
+
+        .blog-left img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .blog-left h2 {
+            color: var(--primary-color);
+            font-size: 32px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .blog-left h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .blog-left p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            font-size: 14px;
+        }
+
+        .blog-meta i {
+            margin-right: 8px;
+            color: var(--accent-color);
+        }
+
+        .blog-meta span {
+            margin-right: 20px;
+        }
+
+        /* Comment Box */
+        .comment-box {
+            margin-top: 50px;
+            padding: 30px;
+            background: var(--light-color);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .comment-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .comment-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(26, 54, 93, 0.2);
+        }
+
+        .comment-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Categories Section */
+        .blog-right h3 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .blog-right h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .blog-right div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+            transition: var(--transition);
+        }
+
+        .blog-right div:hover {
+            background: rgba(255, 255, 255, 0.5);
+            padding-left: 10px;
+        }
+
+        .blog-right div span:first-child {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .blog-right div span:last-child {
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Recent Posts Section */
+        .recent-posts {
+            margin-top: 40px;
+        }
+
+        .recent-post {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .recent-post img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .recent-post-content h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .recent-post-content p {
+            font-size: 12px;
+            color: var(--secondary-color);
+            margin: 0;
+        }
+
+        /* Footer Section */
+        .footer {
+            padding: 60px 0 30px;
+            text-align: center;
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .footer h4 {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .footer p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .icons {
+            margin-bottom: 30px;
+        }
+
+        .icons i {
+            color: var(--white);
+            margin: 0 10px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icons i:hover {
+            color: var(--accent-color);
+        }
+
+        .footer .fa-heart {
+            color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .blog-left, .blog-right {
+                flex: 100%;
+            }
+            
+            .blog-right {
+                position: static;
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sub-header h1 {
+                font-size: 36px;
+            }
+            
+            .nav-links {
+                position: fixed;
+                background: var(--accent-color);
+                height: 100vh;
+                width: 200px;
+                top: 0;
+                right: -200px;
+                text-align: left;
+                z-index: 2;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links ul {
+                padding: 30px;
+            }
+            
+            .nav-links ul li {
+                display: block;
+                margin-bottom: 20px;
+            }
+            
+            .fa-times, .fa-bars {
+                display: block;
+                font-size: 28px;
+            }
+            
+            .blog-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .blog-meta span {
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 15px 20px;
+            }
+            
+            nav img {
+                height: 50px;
+            }
+            
+            .sub-header h1 {
+                font-size: 28px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            .comment-box {
+                padding: 20px;
+            }
+        }
+    </style>
+  </head>
+
+  <body>
+    <section class="sub-header">
+      <nav>
+        <a href="index.html"><img src="images/logo.png" alt="KIET"></a>
+        <div class="nav-links" id="navLinks">
+          <i class="fa fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="course.html">COURSES</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <i class="fa fa-bars" onclick="showMenu()"></i>
+      </nav>
+      <h1>Our Certificate & Online Programs for 2023</h1>
+    </section>
+
+    <!-- Blog Content Section -->
+    <section class="blog-content">
+      <div class="container">
+        <div class="row">
+          <div class="blog-left">
+            <img src="images/certificate.jpg" alt="Certificate Programs" />
+            
+            <div class="blog-meta">
+              <span><i class="fa fa-user"></i> Admin</span>
+              <span><i class="fa fa-calendar"></i> June 15, 2023</span>
+              <span><i class="fa fa-comments"></i> 24 Comments</span>
+            </div>
+            
+            <h2>Our Certificate & Online Programs for 2023</h2>
+            <p>
+              KIET Group of Institutions is proud to announce our expanded certificate and online programs for 2023. These programs are designed to provide industry-relevant skills and knowledge to help students and professionals advance their careers in today's competitive job market. Our curriculum combines theoretical knowledge with practical application to ensure our graduates are well-prepared for the challenges of the modern workplace.
+            </p>
+            <p>
+              Our online programs offer flexibility for working professionals and students who prefer remote learning. With state-of-the-art learning management systems and interactive virtual classrooms, we provide an engaging educational experience that rivals traditional in-person instruction. All programs are taught by experienced faculty members and industry experts who bring real-world insights into the virtual classroom.
+            </p>
+            <p>
+              The certificate programs focus on specialized skills in high-demand areas such as data science, artificial intelligence, cybersecurity, and business analytics. These intensive programs range from 3 to 6 months and include hands-on projects, case studies, and mentorship opportunities. Upon completion, participants receive a certificate from KIET Group of Institutions that is recognized by industry partners.
+            </p>
+            <p>
+              We've also introduced new hybrid programs that combine online learning with occasional on-campus sessions for networking and hands-on workshops. This approach provides the best of both worlds - the flexibility of online learning with the valuable personal interactions of traditional education.
+            </p>
+
+            <div class="comment-box">
+              <h3>Leave a Comment</h3>
+              <form class="comment-form">
+                <input type="text" placeholder="Enter Name" required />
+                <input type="email" placeholder="Enter Email" required />
+                <textarea rows="5" placeholder="Your Comment" required></textarea>
+                <button type="submit" class="btn">POST COMMENT</button>
+              </form>
+            </div>
+          </div>
+          
+          <div class="blog-right">
+            <h3>Post Categories</h3>
+            <div>
+              <span>Business Analytics</span>
+              <span>21</span>
+            </div>
+            <div>
+              <span>Data Science</span>
+              <span>28</span>
+            </div>
+            <div>
+              <span>Machine Learning</span>
+              <span>15</span>
+            </div>
+            <div>
+              <span>Artificial Intelligence</span>
+              <span>34</span>
+            </div>
+            <div>
+              <span>Cyber Security</span>
+              <span>25</span>
+            </div>
+            <div>
+              <span>Computer Science</span>
+              <span>20</span>
+            </div>
+            <div>
+              <span>AutoCad</span>
+              <span>29</span>
+            </div>
+            <div>
+              <span>BCA</span>
+              <span>42</span>
+            </div>
+            <div>
+              <span>BBA</span>
+              <span>35</span>
+            </div>
+            <div>
+              <span>MBA</span>
+              <span>40</span>
+            </div>
+            <div>
+              <span>Diploma</span>
+              <span>31</span>
+            </div>
+            <div>
+              <span>B.Tech</span>
+              <span>34</span>
+            </div>
+            
+            <!-- <div class="recent-posts">
+              <h3>Recent Posts</h3>
+              <div class="recent-post">
+                <img src="images/blog-1.jpg" alt="Recent Post">
+                <div class="recent-post-content">
+                  <h4>New Engineering Lab Inauguration</h4>
+                  <p><i class="fa fa-calendar"></i> May 28, 2023</p>
+                </div>
+              </div>
+              <div class="recent-post">
+                <img src="images/blog-2.jpg" alt="Recent Post">
+                <div class="recent-post-content">
+                  <h4>Industry Collaboration with Tech Giants</h4>
+                  <p><i class="fa fa-calendar"></i> April 15, 2023</p>
+                </div>
+              </div>
+              <div class="recent-post">
+                <img src="images/blog-3.jpg" alt="Recent Post">
+                <div class="recent-post-content">
+                  <h4>Student Innovation Awards 2023</h4>
+                  <p><i class="fa fa-calendar"></i> March 30, 2023</p>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <section class="footer">
+      <div class="container">
+        <h4>About Us</h4>
+        <p>
+          KIET Group of Institutions is committed to providing quality education and fostering innovation, research, and professional development among its students.
+        </p>
+        <div class="icons">
+           <i class="fab fa-facebook"></i>
+<i class="fab fa-twitter"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-linkedin"></i>
+        </div>
+        <p>Made With <i class="fa fa-heart"></i> By KIET ERP</p>
+      </div>
+    </section>
+
+    <!-- JavaScript for Toggle Menu -->
+    <script>
+      var navLinks = document.getElementById("navLinks");
+      
+      function showMenu() {
+        navLinks.classList.add("active");
+      }
+      
+      function hideMenu() {
+        navLinks.classList.remove("active");
+      }
+    </script>
+  </body>
+</html>

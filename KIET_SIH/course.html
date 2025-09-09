@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Courses - KIET Group of Institutions</title>
+     <link rel="icon" type="image/png" href="images/download.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #f44336;
+            --light-color: #ebf8ff;
+            --dark-color: #2d3748;
+            --text-color: #4a5568;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header Section */
+        .sub-header {
+            min-height: 50vh;
+            width: 100%;
+            background-image: linear-gradient(rgba(26, 54, 93, 0.7), rgba(26, 54, 93, 0.7)), url('images/background.jpg');
+            background-position: center;
+            background-size: cover;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        nav {
+            display: flex;
+            padding: 20px 40px;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 54, 93, 0.9);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav img {
+            height: 60px;
+        }
+
+        .nav-links {
+            flex: 1;
+            text-align: right;
+        }
+
+        .nav-links ul li {
+            list-style: none;
+            display: inline-block;
+            padding: 8px 12px;
+            position: relative;
+        }
+
+        .nav-links ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links ul li::after {
+            content: '';
+            width: 0%;
+            height: 2px;
+            background: var(--accent-color);
+            display: block;
+            margin: auto;
+            transition: var(--transition);
+        }
+
+        .nav-links ul li:hover::after {
+            width: 100%;
+        }
+
+        .fa-times, .fa-bars {
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .sub-header h1 {
+            color: var(--white);
+            font-size: 48px;
+            margin-top: 80px;
+        }
+
+        /* Course Section */
+        .course {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .course p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .course-col {
+            flex-basis: calc(33.33% - 30px);
+            background: var(--light-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: left;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-col::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .course-col:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-col:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .course-col h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-col p {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .programs h2 {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .program-card ul {
+            list-style: none;
+            margin-left: 0;
+            padding-left: 0;
+        }
+
+        .program-card li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .program-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Facilities Section */
+        .facilities {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .facilities p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .facilities-col {
+            flex-basis: calc(50% - 30px);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .facilities-col img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .facilities-col:hover img {
+            transform: scale(1.05);
+        }
+
+        .facilities-content {
+            padding: 20px;
+        }
+
+        .facilities-col h3 {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        /* CTA Section */
+        .cta-course {
+            padding: 80px 0;
+            text-align: center;
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .cta-course h2 {
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        .cta-course p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Footer Section */
+        .footer {
+            padding: 60px 0 30px;
+            text-align: center;
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .footer h4 {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .footer p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .icons {
+            margin-bottom: 30px;
+        }
+
+        .icons i {
+            color: var(--white);
+            margin: 0 10px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icons i:hover {
+            color: var(--accent-color);
+        }
+
+        .footer .fa-heart {
+            color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .course-col {
+                flex-basis: calc(50% - 30px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sub-header h1 {
+                font-size: 36px;
+            }
+            
+            .nav-links {
+                position: fixed;
+                background: var(--accent-color);
+                height: 100vh;
+                width: 200px;
+                top: 0;
+                right: -200px;
+                text-align: left;
+                z-index: 2;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links ul {
+                padding: 30px;
+            }
+            
+            .nav-links ul li {
+                display: block;
+                margin-bottom: 20px;
+            }
+            
+            .fa-times, .fa-bars {
+                display: block;
+                font-size: 28px;
+            }
+            
+            .course-col, .facilities-col {
+                flex-basis: 100%;
+            }
+            
+            .program-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 15px 20px;
+            }
+            
+            nav img {
+                height: 50px;
+            }
+            
+            .sub-header h1 {
+                font-size: 28px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+  </head>
+
+  <body>
+    <section class="sub-header">
+      <nav>
+        <a href="index.html"><img src="images/logo.png" alt="KIET"></a>
+        <div class="nav-links" id="navLinks">
+          <i class="fa fa-times" onclick="hideMenu()"></i>
+          <ul>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="course.html">COURSES</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+          </ul>
+        </div>
+        <i class="fa fa-bars" onclick="showMenu()"></i>
+      </nav>
+      <h1>Our Courses</h1>
+    </section>
+
+    <!-- Course Section -->
+    <section class="course">
+      <div class="container">
+        <h1>Courses We Offer</h1>
+        <p>
+          KIET Group of Institutions offers a wide range of programs designed to meet the evolving needs of industry and society. Our curriculum combines theoretical knowledge with practical application to prepare students for successful careers.
+        </p>
+
+        <div class="row">
+          <div class="course-col">
+            <h3>Intermediate</h3>
+            <p>
+              Our intermediate programs provide a strong foundation in core subjects, preparing students for advanced studies. These courses focus on developing critical thinking, problem-solving skills, and subject knowledge essential for higher education.
+            </p>
+            <p>
+              Duration: 2 years | Eligibility: 10th Pass
+            </p>
+          </div>
+          <div class="course-col">
+            <h3>Degree</h3>
+            <p>
+              Our undergraduate programs offer specialized education in various disciplines including Engineering, Management, and Computer Applications. These programs are designed to provide both theoretical knowledge and practical skills through industry-oriented curriculum.
+            </p>
+            <p>
+              Duration: 3-4 years | Eligibility: 10+2
+            </p>
+          </div>
+          <div class="course-col">
+            <h3>Post Graduation</h3>
+            <p>
+              Our postgraduate programs are designed for in-depth specialization and research opportunities. These courses prepare students for leadership roles in industry and academia through advanced coursework and research projects.
+            </p>
+            <p>
+              Duration: 2 years | Eligibility: Graduation
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs">
+      <div class="container">
+        <h2>Our Programs</h2>
+        <div class="program-cards">
+          <div class="program-card">
+            <h3>Engineering & Technology</h3>
+            <ul>
+              <li>Computer Science & Engineering</li>
+              <li>Electronics & Communication</li>
+              <li>Mechanical Engineering</li>
+              <li>Civil Engineering</li>
+              <li>Electrical Engineering</li>
+              <li>Artificial Intelligence & Machine Learning</li>
+            </ul>
+          </div>
+          <div class="program-card">
+            <h3>Management Studies</h3>
+            <ul>
+              <li>Bachelor of Business Administration</li>
+              <li>Master of Business Administration</li>
+              <li>Finance Management</li>
+              <li>Marketing Management</li>
+              <li>Human Resource Management</li>
+              <li>International Business</li>
+            </ul>
+          </div>
+          <div class="program-card">
+            <h3>Computer Applications</h3>
+            <ul>
+              <li>Bachelor of Computer Applications</li>
+              <li>Master of Computer Applications</li>
+              <li>Data Science</li>
+              <li>Cloud Computing</li>
+              <li>Cyber Security</li>
+              <li>Internet of Things</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="facilities">
+      <div class="container">
+        <h1>Our Facilities</h1>
+        <p>
+          We provide world-class facilities to support academic excellence and overall development of our students.
+        </p>
+
+        <div class="row">
+          <div class="facilities-col">
+            <img src="images/infra-1.jpg" alt="Luxurious Hostel" />
+            <div class="facilities-content">
+              <h3>Luxurious Hostel</h3>
+              <p>
+                Our hostel facilities provide comfortable accommodation with modern amenities including Wi-Fi, recreational areas, 24/7 security, and hygienic dining facilities to ensure a pleasant stay for our students.
+              </p>
+            </div>
+          </div>
+          <div class="facilities-col">
+            <img src="images/infra-4.jpg" alt="Playground" />
+            <div class="facilities-content">
+              <h3>Sports Complex</h3>
+              <p>
+                Our sports facilities include basketball courts, cricket grounds, football fields, indoor sports complex, gymnasium, and swimming pool to promote physical fitness and sportsmanship among students.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-course">
+      <div class="container">
+        <h2>Start Your Educational Journey With Us</h2>
+        <p>Join KIET Group of Institutions to unlock your potential and build a successful career in your chosen field.</p>
+        <a href="contact.html" class="btn">Contact Us For Admission</a>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <section class="footer">
+      <div class="container">
+        <h4>About Us</h4>
+        <p>
+          KIET Group of Institutions is committed to providing quality education and fostering innovation, research, and professional development among its students.
+        </p>
+        <div class="icons">
+          <i class="fab fa-facebook"></i>
+<i class="fab fa-twitter"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-linkedin"></i>
+        </div>
+        <p>Made With <i class="fa fa-heart"></i> By KIET ERP</p>
+      </div>
+    </section>
+
+    <!-- JavaScript for Toggle Menu -->
+    <script>
+      var navLinks = document.getElementById("navLinks");
+      
+      function showMenu() {
+        navLinks.classList.add("active");
+      }
+      
+      function hideMenu() {
+        navLinks.classList.remove("active");
+      }
+    </script>
+  </body>
+</html>
